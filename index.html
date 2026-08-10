@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>HONEST TRAINING and Business Consultancies</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            gold: '#d97706',
+                            goldHover: '#b45309'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        .chat-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .honeypot-field { display: none !important; visibility: hidden !important; }
+        
+        @media (max-width: 640px) {
+            .mobile-stack { flex-direction: column !important; }
+            .mobile-full { width: 100% !important; }
+            .mobile-text-center { text-align: center !important; }
+            .mobile-p-4 { padding: 1rem !important; }
+            body { overflow-x: hidden; }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <header class="sticky top-0 z-40 bg-brand-900 text-white shadow-lg border-b border-brand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-brand-gold flex items-center justify-center text-white font-bold text-xl shadow">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold text-base sm:text-xl tracking-tight leading-none text-white">HONEST TRAINING</span>
+                    <span class="text-[10px] sm:text-xs text-brand-gold font-semibold tracking-wider uppercase mt-1">And Business Consultancies</span>
+                </div>
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-8 font-medium text-sm text-slate-200">
+                <a href="#about" class="hover:text-brand-gold transition-colors duration-200">About Us</a>
+                <a href="#practice-areas" class="hover:text-brand-gold transition-colors duration-200">Practice Areas</a>
+                <a href="#workflow" class="hover:text-brand-gold transition-colors duration-200">Methodology</a>
+                <a href="#assessment" class="hover:text-brand-gold transition-colors duration-200">Readiness Tool</a>
+                <a href="#why-us" class="hover:text-brand-gold transition-colors duration-200">Why Choose Us</a>
+                <a href="#faq" class="hover:text-brand-gold transition-colors duration-200">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden sm:inline-block bg-brand-gold hover:bg-brand-goldHover text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all duration-200 shadow-md">
+                    Contact Us
+                </a>
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white p-2.5 rounded-lg bg-brand-800 hover:bg-brand-700 focus:outline-none">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-brand-900 border-t border-brand-800 px-6 py-6 space-y-4 shadow-xl">
+            <a href="#about" onclick="toggleMobileMenu()" class="block font-medium text-base hover:text-brand-gold transition-colors">About Us</a>
+            <a href="#practice-areas" onclick="toggleMobileMenu()" class="block font-medium text-base hover:text-brand-gold transition-colors">Practice Areas</a>
+            <a href="#workflow" onclick="toggleMobileMenu()" class="block font-medium text-base hover:text-brand-gold transition-colors">Methodology</a>
+            <a href="#assessment" onclick="toggleMobileMenu()" class="block font-medium text-base hover:text-brand-gold transition-colors">Readiness Tool</a>
+            <a href="#why-us" onclick="toggleMobileMenu()" class="block font-medium text-base hover:text-brand-gold transition-colors">Why Choose Us</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block font-medium text-base hover:text-brand-gold transition-colors">FAQ</a>
+            <div class="pt-4 border-t border-brand-800 space-y-3">
+                <a href="#contact" onclick="toggleMobileMenu()" class="block text-center bg-brand-gold hover:bg-brand-goldHover text-white py-3 rounded-xl font-bold text-sm shadow-md">
+                    Contact Us & Schedule Consultation
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section class="relative bg-gradient-to-r from-brand-900 via-brand-800 to-slate-900 text-white py-16 sm:py-20 lg:py-28 px-4 overflow-hidden border-b border-slate-800">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="max-w-5xl mx-auto text-center relative z-10">
+                <span class="inline-block bg-brand-gold/20 text-brand-gold border border-brand-gold/30 px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase mb-4 sm:mb-6">
+                    Enterprise Strategic Advisory & Workforce Training
+                </span>
+                <h1 class="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4 sm:mb-6">
+                    Empowering Organizations Through <span class="text-brand-gold">Honest Guidance</span> & Proven Expertise
+                </h1>
+                <p class="text-base sm:text-xl text-slate-300 max-w-3xl mx-auto mb-8 sm:mb-10 font-light leading-relaxed">
+                    We deliver practical corporate training programs and tailored management consulting solutions in Addis Ababa and across East Africa to help organizations scale, optimize operational efficiency, and drive sustainable growth.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
+                    <a href="#contact" class="w-full sm:w-auto bg-brand-gold hover:bg-brand-goldHover text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base transition-all shadow-xl hover:shadow-2xl text-center">
+                        Schedule Consultation <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#assessment" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base backdrop-blur-sm transition-all text-center">
+                        Take Readiness Assessment
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Banner -->
+        <section class="bg-slate-800/90 border-b border-slate-700 py-8 sm:py-10 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
+                <div>
+                    <p class="text-2xl sm:text-4xl font-extrabold text-white">100%</p>
+                    <p class="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider mt-1">Honest Integrity</p>
+                </div>
+                <div>
+                    <p class="text-2xl sm:text-4xl font-extrabold text-white">750+</p>
+                    <p class="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider mt-1">Executives & Staff Trained</p>
+                </div>
+                <div>
+                    <p class="text-2xl sm:text-4xl font-extrabold text-white">98%</p>
+                    <p class="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider mt-1">Client Retention Rate</p>
+                </div>
+                <div>
+                    <p class="text-2xl sm:text-4xl font-extrabold text-white">24/7</p>
+                    <p class="text-xs sm:text-sm font-medium text-slate-400 uppercase tracking-wider mt-1">Senior Executive Advisory</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-slate-900 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-brand-gold font-bold text-sm tracking-wider uppercase">Who We Are</span>
+                        <h2 class="text-3xl font-bold text-white mt-2 mb-6">Building Resilient Businesses on Truth, Precision & Performance</h2>
+                        <p class="text-slate-300 leading-relaxed mb-4">
+                            At <strong>Honest Training and Business Consultancies</strong>, we believe real corporate growth begins with direct, honest diagnostics and pragmatic strategies. We partner with executive boards, leadership teams, and business owners to overcome complex structural and operational challenges.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed mb-6">
+                            From tailored workforce capability building to high-impact organizational design, our consultative framework guarantees realistic targets, quantifiable ROI, and sustainable competitive advantage.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-gold text-lg"></i>
+                                <span class="font-semibold text-slate-200 text-sm">Customized Curricula</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-gold text-lg"></i>
+                                <span class="font-semibold text-slate-200 text-sm">Senior Industry Practitioners</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-gold text-lg"></i>
+                                <span class="font-semibold text-slate-200 text-sm">Data-Driven Audits</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-gold text-lg"></i>
+                                <span class="font-semibold text-slate-200 text-sm">End-to-End Implementation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="bg-gradient-to-tr from-brand-900 to-brand-800 rounded-2xl p-8 text-white shadow-2xl relative overflow-hidden border border-brand-800">
+                            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-brand-gold/20 rounded-full blur-2xl"></div>
+                            <i class="fa-solid fa-quote-left text-brand-gold text-4xl mb-4"></i>
+                            <blockquote class="text-xl font-medium leading-relaxed italic mb-6">
+                                "Our core mission is straightforward: deliver unvarnished, actionable business consulting and skill development that unlocks true corporate value."
+                            </blockquote>
+                            <div class="font-bold text-brand-gold">Executive Advisory Group</div>
+                            <div class="text-sm text-slate-300">Honest Training & Business Consultancies</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice Areas Section -->
+        <section id="practice-areas" class="py-20 bg-slate-900/95 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-gold font-bold text-sm tracking-wider uppercase">Comprehensive Practice Areas</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Tailored Solutions For Enterprise Excellence</h2>
+                    <p class="text-slate-400 mt-4">We combine rigorous management advisory with practical workforce training designed for rapid adoption.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-brand-900 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6 border border-brand-800">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Corporate & Executive Training</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                Interactive programs covering leadership development, corporate governance, team dynamics, advanced sales techniques, and operational ethics.
+                            </p>
+                        </div>
+                        <a href="#contact" class="inline-flex items-center text-brand-gold font-semibold text-sm hover:underline">
+                            Request Training Syllabus <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                        </a>
+                    </div>
+
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-brand-900 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6 border border-brand-800">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Business Strategy & Restructuring</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                Strategic market expansion, revenue diversification modeling, organizational restructuring, and high-growth business model validation.
+                            </p>
+                        </div>
+                        <a href="#contact" class="inline-flex items-center text-brand-gold font-semibold text-sm hover:underline">
+                            Book Strategic Session <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                        </a>
+                    </div>
+
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-8 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-brand-900 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6 border border-brand-800">
+                                <i class="fa-solid fa-sliders"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Operational Audit & Tuning</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                Micro-analysis of organizational workflows, supply chain efficiency, cost optimization, and internal controls fortification.
+                            </p>
+                        </div>
+                        <a href="#contact" class="inline-flex items-center text-brand-gold font-semibold text-sm hover:underline">
+                            Schedule Operational Diagnostic <i class="fa-solid fa-chevron-right ml-1 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Methodology Workflow Section -->
+        <section id="workflow" class="py-20 bg-slate-900 text-white border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-gold font-bold text-sm tracking-wider uppercase">How We Work</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2">Our 4-Step Proven Engagement Model</h2>
+                    <p class="text-slate-400 mt-4">A structured, accountable path from diagnostic discovery to sustainable operational autonomy.</p>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 relative flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl font-extrabold text-brand-gold mb-3">01</div>
+                            <h4 class="text-lg font-bold text-white mb-2">Diagnostic Audit</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">In-depth interview cycles, data gathering, and bottleneck mapping across all operational departments.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-700 text-[11px] text-brand-gold font-semibold">Phase 1: Week 1–2</div>
+                    </div>
+
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 relative flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl font-extrabold text-brand-gold mb-3">02</div>
+                            <h4 class="text-lg font-bold text-white mb-2">Strategic Blueprint</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Crafting actionable, prioritized recommendations with clear KPI benchmarks and timeline roadmaps.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-700 text-[11px] text-brand-gold font-semibold">Phase 2: Week 3–4</div>
+                    </div>
+
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 relative flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl font-extrabold text-brand-gold mb-3">03</div>
+                            <h4 class="text-lg font-bold text-white mb-2">Training & Execution</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Hands-on workshops, key stakeholder alignment, process deployment, and team coaching.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-700 text-[11px] text-brand-gold font-semibold">Phase 3: Month 2–3</div>
+                    </div>
+
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 relative flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl font-extrabold text-brand-gold mb-3">04</div>
+                            <h4 class="text-lg font-bold text-white mb-2">Review & Optimization</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Post-implementation evaluation, metrics verification, and continuous executive support.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-700 text-[11px] text-brand-gold font-semibold">Phase 4: Ongoing</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Self-Assessment Section -->
+        <section id="assessment" class="py-16 sm:py-20 bg-slate-900/90 border-b border-slate-800">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 sm:mb-12">
+                    <span class="text-brand-gold font-bold text-sm tracking-wider uppercase">Interactive Diagnostics</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Check Your Organization's Readiness</h2>
+                    <p class="text-slate-300 mt-2 text-sm sm:text-base">Select your parameters below to receive instant custom consultation guidance.</p>
+                </div>
+
+                <div class="bg-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl border border-slate-700">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-2">1. What is your team size?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button onclick="selectOption('size', '1-20', this)" class="opt-btn-size border border-slate-600 bg-slate-900/50 p-3.5 sm:p-3 rounded-xl text-xs sm:text-sm font-semibold hover:border-brand-gold focus:border-brand-gold text-white transition-all w-full text-center">1 - 20 Staff</button>
+                                <button onclick="selectOption('size', '21-100', this)" class="opt-btn-size border border-slate-600 bg-slate-900/50 p-3.5 sm:p-3 rounded-xl text-xs sm:text-sm font-semibold hover:border-brand-gold focus:border-brand-gold text-white transition-all w-full text-center">21 - 100 Staff</button>
+                                <button onclick="selectOption('size', '100+', this)" class="opt-btn-size border border-slate-600 bg-slate-900/50 p-3.5 sm:p-3 rounded-xl text-xs sm:text-sm font-semibold hover:border-brand-gold focus:border-brand-gold text-white transition-all w-full text-center">100+ Enterprise</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-2">2. What is your primary business priority?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button onclick="selectOption('goal', 'training', this)" class="opt-btn-goal border border-slate-600 bg-slate-900/50 p-3.5 sm:p-3 rounded-xl text-xs sm:text-sm font-semibold hover:border-brand-gold focus:border-brand-gold text-white transition-all w-full text-center">Staff Skills</button>
+                                <button onclick="selectOption('goal', 'strategy', this)" class="opt-btn-goal border border-slate-600 bg-slate-900/50 p-3.5 sm:p-3 rounded-xl text-xs sm:text-sm font-semibold hover:border-brand-gold focus:border-brand-gold text-white transition-all w-full text-center">Market Strategy</button>
+                                <button onclick="selectOption('goal', 'audit', this)" class="opt-btn-goal border border-slate-600 bg-slate-900/50 p-3.5 sm:p-3 rounded-xl text-xs sm:text-sm font-semibold hover:border-brand-gold focus:border-brand-gold text-white transition-all w-full text-center">Process Efficiency</button>
+                            </div>
+                        </div>
+
+                        <div id="assessmentResult" class="hidden p-4 rounded-xl bg-brand-950 border border-brand-800 text-white text-sm">
+                            <h5 class="font-bold flex items-center gap-2 mb-1 text-brand-gold"><i class="fa-solid fa-lightbulb"></i> Recommended Strategy Path:</h5>
+                            <p id="assessmentResultText" class="text-xs sm:text-sm leading-relaxed text-slate-300"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="why-us" class="py-20 bg-slate-900 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-gold font-bold text-sm tracking-wider uppercase">Why Work With Us</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">The Honest Consultancy Advantage</h2>
+                    <p class="text-slate-400 mt-4">We deliver transparent, empirical, and battle-tested advisory built for measurable business outcomes.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col items-start hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 bg-amber-950 text-brand-gold rounded-xl flex items-center justify-center text-xl mb-4 border border-amber-800/50">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-white mb-2">Uncompromising Integrity</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">No fluff or generic templates. We deliver clear, truthful assessments of your operational strengths and growth barriers.</p>
+                    </div>
+
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col items-start hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 bg-sky-950 text-sky-400 rounded-xl flex items-center justify-center text-xl mb-4 border border-sky-800/50">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-white mb-2">Actionable Results</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">Our training modules and strategic blueprints are built for immediate implementation by your team.</p>
+                    </div>
+
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col items-start hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 bg-emerald-950 text-emerald-400 rounded-xl flex items-center justify-center text-xl mb-4 border border-emerald-800/50">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-white mb-2">Local & Regional Context</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">Headquartered in Addis Ababa, we blend deep regional market understanding with global consulting practices.</p>
+                    </div>
+
+                    <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col items-start hover:shadow-lg transition-all">
+                        <div class="w-12 h-12 bg-purple-950 text-purple-400 rounded-xl flex items-center justify-center text-xl mb-4 border border-purple-800/50">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-white mb-2">Dedicated Partnership</h4>
+                        <p class="text-slate-300 text-sm leading-relaxed">We don't just deliver reports; we remain beside your team throughout implementation and review cycles.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-slate-900/95 border-b border-slate-800">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-brand-gold font-bold text-sm tracking-wider uppercase">Got Questions?</span>
+                    <h2 class="text-3xl font-bold text-white mt-2">Frequently Asked Questions</h2>
+                    <p class="text-slate-400 mt-2">Clear details regarding our consulting engagements and corporate workshops.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm">
+                        <button onclick="toggleFaq(1)" class="w-full text-left font-bold text-white flex justify-between items-center text-base">
+                            <span>How do you customize training programs for our staff?</span>
+                            <i id="faq-icon-1" class="fa-solid fa-chevron-down text-brand-gold transition-transform"></i>
+                        </button>
+                        <p id="faq-ans-1" class="hidden text-slate-300 text-sm mt-3 leading-relaxed">
+                            Prior to designing any curriculum, our advisors conduct a discovery audit with key management stakeholders to understand your company's culture, performance gaps, and specific industry requirements.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm">
+                        <button onclick="toggleFaq(2)" class="w-full text-left font-bold text-white flex justify-between items-center text-base">
+                            <span>Can training sessions be conducted on-site at our corporate premises?</span>
+                            <i id="faq-icon-2" class="fa-solid fa-chevron-down text-brand-gold transition-transform"></i>
+                        </button>
+                        <p id="faq-ans-2" class="hidden text-slate-300 text-sm mt-3 leading-relaxed">
+                            Yes. We offer fully flexible delivery formats: on-site at your headquarters, at a designated conference venue in Addis Ababa, or virtually via hybrid interactive channels.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm">
+                        <button onclick="toggleFaq(3)" class="w-full text-left font-bold text-white flex justify-between items-center text-base">
+                            <span>What is the typical timeframe for a business strategy consulting engagement?</span>
+                            <i id="faq-icon-3" class="fa-solid fa-chevron-down text-brand-gold transition-transform"></i>
+                        </button>
+                        <p id="faq-ans-3" class="hidden text-slate-300 text-sm mt-3 leading-relaxed">
+                            A standard diagnostic and strategic blueprint project typically spans 4 to 8 weeks, with extended implementation coaching options available on a quarterly retainership basis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-slate-900 text-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-brand-gold font-bold text-sm tracking-wider uppercase">Contact Us</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2">Connect With Our Senior Advisory Team</h2>
+                    <p class="text-slate-400 mt-3 max-w-2xl mx-auto">Visit our main office in Addis Ababa or submit your details below to schedule a tailored consultation.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Contact Cards (Left 5 Cols) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-8 backdrop-blur shadow-xl">
+                            <h3 class="text-xl font-bold text-white mb-6 border-b border-slate-700 pb-4 flex items-center gap-3">
+                                <i class="fa-solid fa-building text-brand-gold"></i>
+                                Head Office Location
+                            </h3>
+
+                            <div class="space-y-6 text-sm">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center shrink-0 font-bold">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs uppercase text-slate-400 font-semibold tracking-wider">Direct Advisory Line</p>
+                                        <a href="tel:+251923531692" class="text-lg font-bold text-white hover:text-brand-gold transition-colors block mt-0.5">
+                                            +251 92 353 1692
+                                        </a>
+                                        <p class="text-xs text-slate-400 mt-0.5">+251 92 353 1692 (Ethiopia)</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-lg bg-brand-gold/20 text-brand-gold flex items-center justify-center shrink-0 font-bold">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs uppercase text-slate-400 font-semibold tracking-wider">Office Address</p>
+                                        <p class="text-base font-semibold text-white mt-0.5">XPVG+7V, South Africa Street</p>
+                                        <p class="text-xs text-slate-400 mt-0.5">In Front of Mulmul Bakery, Addis Ababa 0000</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Consultation Form (Right 7 Cols) -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 sm:p-10 backdrop-blur shadow-xl">
+                            <h3 class="text-2xl font-bold text-white mb-2">Schedule Your Consultation</h3>
+                            <p class="text-slate-400 text-sm mb-8">Fill out the quick form below and our team will get back to you within 24 hours.</p>
+
+                            <form id="consultationForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                                <div class="honeypot-field">
+                                    <label>Leave this field blank</label>
+                                    <input type="text" id="hp_check" name="hp_check" autocomplete="off">
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-xs uppercase text-slate-300 font-semibold tracking-wider mb-2">Full Name *</label>
+                                        <input type="text" id="clientName" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors" placeholder="e.g. Ato Dawit Bekele">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs uppercase text-slate-300 font-semibold tracking-wider mb-2">Phone Number *</label>
+                                        <input type="tel" id="clientPhone" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors" placeholder="e.g. 0911223344">
+                                    </div>
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-xs uppercase text-slate-300 font-semibold tracking-wider mb-2">Email Address *</label>
+                                        <input type="email" id="clientEmail" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors" placeholder="name@company.com">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs uppercase text-slate-300 font-semibold tracking-wider mb-2">Select Service *</label>
+                                        <select id="clientService" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors">
+                                            <option value="" disabled selected>Choose a practice area</option>
+                                            <option value="Corporate Training">Corporate & Executive Training</option>
+                                            <option value="Business Strategy">Business Strategy & Restructuring</option>
+                                            <option value="Operational Audit">Operational Audit & Tuning</option>
+                                            <option value="General Inquiry">General Strategic Consultation</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs uppercase text-slate-300 font-semibold tracking-wider mb-2">Project Goals / Details *</label>
+                                    <textarea id="clientGoals" rows="4" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-brand-gold transition-colors custom-scrollbar" placeholder="Briefly describe your current challenge or training objective..."></textarea>
+                                </div>
+
+                                <button type="submit" id="submitBtn" class="w-full bg-brand-gold hover:bg-brand-goldHover text-white py-4 rounded-xl font-bold text-base transition-all shadow-lg flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Submit Registration & Request Call
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-900 text-white border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-brand-gold flex items-center justify-center text-white font-bold shadow">
+                    <i class="fa-solid fa-briefcase text-sm"></i>
+                </div>
+                <span class="font-bold text-lg tracking-tight">Honest Training & Business Consultancies</span>
+            </div>
+            <p class="text-xs text-slate-400">
+                &copy; <span id="currentYear"></span> Honest Consultancies. All rights reserved. Headquartered in Addis Ababa, Ethiopia.
+            </p>
+        </div>
+    </footer>
+
+    <!-- AI Chat Assistant Floating Widget -->
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
+        <button onclick="toggleChatWindow()" id="chatToggleButton" class="w-12 h-12 sm:w-14 sm:h-14 bg-brand-gold hover:bg-brand-goldHover text-white rounded-full shadow-2xl flex items-center justify-center text-lg sm:text-xl transition-transform hover:scale-105">
+            <i class="fa-solid fa-comments"></i>
+        </button>
+
+        <div id="chatWindow" class="hidden absolute bottom-16 sm:bottom-20 right-0 w-[calc(100vw-2rem)] sm:w-96 bg-slate-800 rounded-2xl shadow-2xl border border-slate-700 flex flex-col overflow-hidden chat-shadow max-w-[380px] text-white">
+            <div class="bg-brand-900 text-white px-4 py-3 flex items-center justify-between border-b border-slate-700">
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+                    <span class="font-bold text-sm">Honest AI Assistant</span>
+                </div>
+                <button onclick="toggleChatWindow()" class="text-slate-300 hover:text-white p-2">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <div id="chatMessages" class="p-4 h-56 sm:h-64 overflow-y-auto space-y-3 bg-slate-900 text-xs custom-scrollbar">
+                <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 shadow-sm text-slate-200">
+                    <p class="font-bold text-brand-gold mb-1"><i class="fa-solid fa-robot mr-1"></i> Honest AI</p>
+                    <p class="text-slate-300">Hello! I am your virtual assistant for Honest Training and Business Consultancies. How can I help you today? Choose from our common questions below:</p>
+                </div>
+            </div>
+
+            <div class="p-3 bg-slate-800 border-t border-slate-700 space-y-2">
+                <button onclick="sendPresetQuery('services')" class="w-full text-left text-xs bg-slate-900 hover:bg-slate-700 text-slate-200 px-3 py-2.5 rounded-lg font-medium transition-colors border border-slate-700">
+                    1. What services do you offer?
+                </button>
+                <button onclick="sendPresetQuery('location')" class="w-full text-left text-xs bg-slate-900 hover:bg-slate-700 text-slate-200 px-3 py-2.5 rounded-lg font-medium transition-colors border border-slate-700">
+                    2. Where is your office located?
+                </button>
+                <button onclick="sendPresetQuery('schedule')" class="w-full text-left text-xs bg-slate-900 hover:bg-slate-700 text-slate-200 px-3 py-2.5 rounded-lg font-medium transition-colors border border-slate-700">
+                    3. How do I schedule a consultation?
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Approval Receipt Modal -->
+    <div id="receiptModal" class="hidden fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-800 text-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-700 animate-in fade-in zoom-in duration-200">
+            <div class="bg-brand-900 text-white px-6 py-5 text-center relative border-b border-slate-700">
+                <div class="w-14 h-14 bg-brand-gold text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-3 shadow-lg">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-extrabold text-xl">Registration Approved!</h3>
+                <p class="text-xs text-brand-gold font-semibold uppercase tracking-wider mt-1">Honest Training & Consultancies</p>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-slate-200">
+                <p class="text-center text-xs text-slate-400">Your consultation request has been successfully recorded and synced across all devices.</p>
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-2 text-xs">
+                    <div class="flex justify-between"><span class="font-bold text-slate-400">Submission ID:</span> <span id="recId" class="font-mono font-bold text-brand-gold"></span></div>
+                    <div class="flex justify-between"><span class="font-bold text-slate-400">Client Name:</span> <span id="recName" class="font-semibold text-white"></span></div>
+                    <div class="flex justify-between"><span class="font-bold text-slate-400">Email:</span> <span id="recEmail" class="text-slate-300"></span></div>
+                    <div class="flex justify-between"><span class="font-bold text-slate-400">Phone:</span> <span id="recPhone" class="text-slate-300"></span></div>
+                    <div class="flex justify-between"><span class="font-bold text-slate-400">Service:</span> <span id="recService" class="font-semibold text-brand-gold"></span></div>
+                    <div class="flex justify-between"><span class="font-bold text-slate-400">Status:</span> <span class="px-2 py-0.5 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded-full font-bold">Approved & Synced</span></div>
+                </div>
+                <p class="text-[11px] text-slate-400 text-center italic">Our senior advisory team will contact you via email or phone within 24 hours.</p>
+                <button onclick="closeReceiptModal()" class="w-full bg-brand-gold hover:bg-brand-goldHover text-white py-3 rounded-xl font-bold text-sm shadow-md transition-all">
+                    Close Receipt
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="hidden fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 text-white rounded-2xl w-full max-w-5xl shadow-2xl overflow-hidden border border-slate-700 flex flex-col max-h-[90vh]">
+            <!-- Modal Header -->
+            <div class="bg-brand-900 text-white px-6 py-4 flex items-center justify-between border-b border-slate-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-gold flex items-center justify-center font-bold text-sm">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base leading-tight">Admin Executive Dashboard (Multi-Device Live Sync)</h3>
+                        <p class="text-[11px] text-brand-gold font-medium">Secure Management Portal (Press Alt+A anytime)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div id="adminLiveIndicator" class="hidden items-center gap-2 bg-emerald-950 border border-emerald-800 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold animate-pulse">
+                        <i class="fa-solid fa-bell"></i> New Registration Received!
+                    </div>
+                    <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white p-2 text-lg">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login View -->
+            <div id="adminLoginView" class="p-8 sm:p-12 max-w-md mx-auto w-full my-auto">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-brand-950 text-brand-gold border border-brand-800 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white">Administrator Sign In</h4>
+                    <p class="text-xs text-slate-400 mt-1">Enter your credentials to view registrations from any device (phone, tablet, PC).</p>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Username</label>
+                        <input type="text" id="adminUser" required class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-gold" placeholder="admin">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">Password / PIN</label>
+                        <input type="password" id="adminPass" required class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-gold" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full bg-brand-gold hover:bg-brand-goldHover text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition-all">
+                        Authenticate Dashboard
+                    </button>
+                    <p id="loginError" class="hidden text-rose-400 text-xs text-center font-semibold pt-2">Invalid username or password. Default is admin / admin123.</p>
+                </form>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="adminDashboardView" class="hidden flex-grow flex flex-col overflow-hidden">
+                <!-- Sub-nav Tabs -->
+                <div class="bg-slate-800 border-b border-slate-700 px-6 flex items-center justify-between flex-wrap">
+                    <div class="flex gap-4 overflow-x-auto">
+                        <button onclick="switchAdminTab('inquiries')" id="tabInquiries" class="py-3 px-4 text-sm font-bold text-brand-gold border-b-2 border-brand-gold transition-all whitespace-nowrap">
+                            Client Inquiries & Registrations
+                        </button>
+                        <button onclick="switchAdminTab('analytics')" id="tabAnalytics" class="py-3 px-4 text-sm font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap">
+                            Analytics & Percentage Graph
+                        </button>
+                        <button onclick="switchAdminTab('settings')" id="tabSettings" class="py-3 px-4 text-sm font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap">
+                            Admin Email & Notification Settings
+                        </button>
+                    </div>
+                    <button onclick="adminLogout()" class="text-xs font-bold text-rose-400 hover:underline py-3">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Sign Out
+                    </button>
+                </div>
+
+                <!-- Tab 1: Inquiries -->
+                <div id="panelInquiries" class="flex-grow overflow-y-auto p-6 space-y-6">
+                    <div class="grid sm:grid-cols-4 gap-4">
+                        <div class="bg-slate-800 border border-slate-700 p-4 rounded-xl">
+                            <p class="text-xs uppercase font-bold text-slate-400">Total Inquiries</p>
+                            <p id="statTotal" class="text-2xl font-extrabold text-white mt-1">0</p>
+                        </div>
+                        <div class="bg-slate-800 border border-slate-700 p-4 rounded-xl">
+                            <p class="text-xs uppercase font-bold text-slate-400">New / Pending</p>
+                            <p id="statPending" class="text-2xl font-extrabold text-brand-gold mt-1">0</p>
+                        </div>
+                        <div class="bg-slate-800 border border-slate-700 p-4 rounded-xl">
+                            <p class="text-xs uppercase font-bold text-slate-400">Contacted</p>
+                            <p id="statContacted" class="text-2xl font-extrabold text-emerald-400 mt-1">0</p>
+                        </div>
+                        <div class="bg-slate-800 border border-slate-700 p-4 rounded-xl">
+                            <p class="text-xs uppercase font-bold text-slate-400">Sync Status</p>
+                            <p id="statSync" class="text-xs font-extrabold text-sky-400 mt-2 truncate">Connected</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden shadow-sm">
+                        <div class="px-6 py-4 border-b border-slate-700 bg-slate-900/50 flex items-center justify-between flex-wrap gap-3">
+                            <h4 class="font-bold text-white text-sm">Cross-Device Cloud Registrations (Phones, Tablets & PCs)</h4>
+                            <div class="flex items-center gap-3">
+                                <input type="text" id="adminSearchInput" oninput="filterInquiriesTable()" placeholder="Search by name, email, phone..." class="bg-slate-900 border border-slate-700 text-white rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-brand-gold w-48 sm:w-64">
+                                <button onclick="triggerDataSync()" class="text-xs text-brand-gold font-semibold hover:underline">
+                                    <i class="fa-solid fa-rotate mr-1"></i> Sync Now
+                                </button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead class="bg-slate-900 text-slate-300 font-semibold text-xs uppercase tracking-wider">
+                                    <tr>
+                                        <th class="p-4">Date / Time</th>
+                                        <th class="p-4">Full Name</th>
+                                        <th class="p-4">Email</th>
+                                        <th class="p-4">Phone</th>
+                                        <th class="p-4">Service</th>
+                                        <th class="p-4">Status</th>
+                                        <th class="p-4 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inquiriesTableBody" class="divide-y divide-slate-700 text-slate-200">
+                                    <tr><td colspan="7" class="p-6 text-center text-slate-400">Loading registrations...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Analytics -->
+                <div id="panelAnalytics" class="hidden flex-grow overflow-y-auto p-6 space-y-6">
+                    <div class="bg-slate-800 border border-slate-700 p-6 rounded-xl shadow-sm space-y-6">
+                        <div>
+                            <h4 class="font-bold text-white text-lg">Inquiry Distribution & Percentage Analysis</h4>
+                            <p class="text-xs text-slate-400 mt-1">Real-time breakdown of client service requests across practice areas.</p>
+                        </div>
+                        <div id="analyticsGraphContainer" class="space-y-4 pt-2"></div>
+                        <div class="grid sm:grid-cols-2 gap-4 pt-6 border-t border-slate-700 text-center">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <p class="text-xs font-bold text-slate-400 uppercase">Total Analyzed Requests</p>
+                                <p id="analyticTotalCount" class="text-2xl font-black text-white mt-1">0</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <p class="text-xs font-bold text-slate-400 uppercase">Top Requested Service</p>
+                                <p id="analyticTopService" class="text-sm font-bold text-brand-gold mt-2 truncate">None</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Email & Notification Settings -->
+                <div id="panelSettings" class="hidden flex-grow overflow-y-auto p-6 space-y-6 max-w-xl">
+                    <div class="bg-slate-800 border border-slate-700 p-6 rounded-xl space-y-5">
+                        <h4 class="font-bold text-white text-base border-b border-slate-700 pb-3">Admin Email & Live Notification Configuration</h4>
+                        <form onsubmit="handleSettingsUpdate(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Admin Email Address (for notifications & alerts)</label>
+                                <input type="email" id="settingAdminEmail" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-sm" placeholder="e.g. admin@honestconsultancy.com" required>
+                                <p class="text-[11px] text-slate-400 mt-1">New registrations from any mobile or PC device will target this notification email address.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Admin Username</label>
+                                <input type="text" id="settingUser" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-sm" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1">New Password / PIN</label>
+                                <input type="password" id="settingPass" class="w-full bg-slate-900 border border-slate-700 text-white rounded-xl px-4 py-2.5 text-sm" placeholder="Leave blank to keep current">
+                            </div>
+                            <div class="pt-2 border-t border-slate-700">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" id="settingPushNotif" class="w-4 h-4 text-brand-gold rounded border-slate-700 focus:ring-brand-gold bg-slate-900">
+                                    <span class="text-xs font-bold text-slate-200 uppercase">Confirm: Enable live audio & screen notifications on new registration from any device</span>
+                                </label>
+                            </div>
+                            <button type="submit" class="bg-brand-gold hover:bg-brand-goldHover text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all">
+                                Save Notification Settings
+                            </button>
+                            <p id="settingsSuccessMsg" class="hidden text-emerald-400 text-xs font-semibold pt-1">Settings successfully updated!</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail View Modal -->
+    <div id="detailModal" class="hidden fixed inset-0 z-[110] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-800 text-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-700">
+            <div class="bg-brand-900 text-white px-6 py-4 flex items-center justify-between border-b border-slate-700">
+                <h4 class="font-bold text-base">Client Inquiry Full Details</h4>
+                <button onclick="closeDetailModal()" class="text-slate-400 hover:text-white p-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="detailContent" class="p-6 space-y-4 text-sm text-slate-200"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'honest-training-consultancies-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+            apiKey: "AIzaSyDummyKeyForLocalTestingOrVercel",
+            authDomain: "honest-training.firebaseapp.com",
+            projectId: "honest-training",
+            storageBucket: "honest-training.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123:web:abc"
+        };
+
+        let app, db, auth;
+        let currentUser = null;
+        window.firebaseReady = false;
+        window.inquiriesList = [];
+        let isInitialLoad = true;
+        let knownInquiryIds = new Set();
+
+        try {
+            app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+        } catch(e) {
+            console.error("Firebase init note:", e);
+        }
+
+        // RULE 3: Auth before queries
+        async function initAuthAndData() {
+            try {
+                if (auth) {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        if (user) {
+                            window.firebaseReady = true;
+                            startRealtimeListener(user);
+                        }
+                    });
+                } else {
+                    loadLocalStorageSync();
+                }
+            } catch (err) {
+                loadLocalStorageSync();
+            }
+        }
+        initAuthAndData();
+
+        function startRealtimeListener(user) {
+            if (!db || !user) {
+                loadLocalStorageSync();
+                return;
+            }
+            try {
+                // RULE 1: Strict Paths
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries_global');
+                onSnapshot(colRef, (snapshot) => {
+                    const items = [];
+                    snapshot.forEach(docSnap => {
+                        items.push({ docId: docSnap.id, ...docSnap.data() });
+                    });
+                    items.sort((a, b) => new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0));
+                    
+                    if (isInitialLoad) {
+                        items.forEach(item => knownInquiryIds.add(item.docId || item.id));
+                        isInitialLoad = false;
+                    } else {
+                        // Check for any brand new inquiries added from ANY device (phone, tablet, PC)
+                        items.forEach(item => {
+                            const itemId = item.docId || item.id;
+                            if (!knownInquiryIds.has(itemId)) {
+                                knownInquiryIds.add(itemId);
+                                triggerAdminNotification(item);
+                                showAdminLiveAlert(item);
+                            }
+                        });
+                    }
+                    window.inquiriesList = items;
+                    updateAdminUI();
+                }, (error) => {
+                    loadLocalStorageSync();
+                });
+            } catch(e) {
+                loadLocalStorageSync();
+            }
+        }
+
+        function loadLocalStorageSync() {
+            try {
+                const local = JSON.parse(localStorage.getItem('honest_inquiries_cloud_sync')) || [];
+                window.inquiriesList = local;
+                if (isInitialLoad) {
+                    local.forEach(item => knownInquiryIds.add(item.id || item.docId));
+                    isInitialLoad = false;
+                } else {
+                    local.forEach(item => {
+                        const id = item.id || item.docId;
+                        if (!knownInquiryIds.has(id)) {
+                            knownInquiryIds.add(id);
+                            triggerAdminNotification(item);
+                            showAdminLiveAlert(item);
+                        }
+                    });
+                }
+                updateAdminUI();
+            } catch(e) {
+                window.inquiriesList = [];
+                updateAdminUI();
+            }
+        }
+
+        function saveLocalStorageSync(list) {
+            try {
+                localStorage.setItem('honest_inquiries_cloud_sync', JSON.stringify(list));
+            } catch(e) {}
+        }
+
+        window.triggerDataSync = async function() {
+            if (db && window.firebaseReady && currentUser) {
+                try {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries_global');
+                    const snapshot = await getDocs(colRef);
+                    const items = [];
+                    snapshot.forEach(docSnap => {
+                        items.push({ docId: docSnap.id, ...docSnap.data() });
+                    });
+                    items.sort((a, b) => new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0));
+                    window.inquiriesList = items;
+                    updateAdminUI();
+                } catch(e) {
+                    loadLocalStorageSync();
+                }
+            } else {
+                loadLocalStorageSync();
+            }
+        };
+
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        window.toggleMobileMenu = function() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        };
+
+        const assessmentState = { size: '', goal: '' };
+        window.selectOption = function(type, value, btn) {
+            assessmentState[type] = value;
+            document.querySelectorAll(`.opt-btn-${type}`).forEach(b => {
+                b.classList.remove('border-brand-gold', 'bg-brand-950', 'text-white');
+            });
+            btn.classList.add('border-brand-gold', 'bg-brand-950', 'text-white');
+
+            if (assessmentState.size && assessmentState.goal) {
+                const resultBox = document.getElementById('assessmentResult');
+                const resultText = document.getElementById('assessmentResultText');
+                resultBox.classList.remove('hidden');
+
+                let rec = "We recommend a comprehensive diagnostic audit followed by a customized corporate training module to scale your team performance.";
+                if (assessmentState.goal === 'strategy') {
+                    rec = "Our Business Strategy & Restructuring blueprint is ideal for redefining your market positioning and optimizing revenue channels.";
+                } else if (assessmentState.goal === 'audit') {
+                    rec = "An Operational Audit & Tuning engagement will pinpoint bottlenecks and enhance internal workflow efficiencies.";
+                }
+                resultText.textContent = `For a ${assessmentState.size} organization focusing on ${assessmentState.goal === 'training' ? 'staff skills' : assessmentState.goal}, ${rec}`;
+            }
+        };
+
+        window.toggleFaq = function(num) {
+            const ans = document.getElementById(`faq-ans-${num}`);
+            const icon = document.getElementById(`faq-icon-${num}`);
+            ans.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        };
+
+        window.toggleChatWindow = function() {
+            document.getElementById('chatWindow').classList.toggle('hidden');
+        };
+
+        window.sendPresetQuery = function(type) {
+            const chatMessages = document.getElementById('chatMessages');
+            let userQ = "";
+            let botA = "";
+
+            if (type === 'services') {
+                userQ = "What services do you offer?";
+                botA = "We offer Corporate & Executive Training, Business Strategy & Restructuring, and Operational Audits & Tuning tailored for organizations.";
+            } else if (type === 'location') {
+                userQ = "Where is your office located?";
+                botA = "Our main office is located at XPVG+7V, South Africa Street, In Front of Mulmul Bakery, Addis Ababa.";
+            } else if (type === 'schedule') {
+                userQ = "How do I schedule a consultation?";
+                botA = "You can fill out the consultation registration form on this website or call our direct advisory line at +251 92 353 1692.";
+            }
+
+            const userDiv = document.createElement('div');
+            userDiv.className = "bg-slate-900 p-2.5 rounded-xl border border-slate-700 ml-6 text-right text-slate-200";
+            userDiv.innerHTML = `<p class="font-bold text-brand-gold mb-0.5">You</p><p class="text-slate-300">${userQ}</p>`;
+            chatMessages.appendChild(userDiv);
+
+            setTimeout(() => {
+                const botDiv = document.createElement('div');
+                botDiv.className = "bg-slate-800 p-2.5 rounded-xl border border-slate-700 mr-6 shadow-sm text-slate-200";
+                botDiv.innerHTML = `<p class="font-bold text-brand-gold mb-0.5"><i class="fa-solid fa-robot mr-1"></i> Honest AI</p><p class="text-slate-300">${botA}</p>`;
+                chatMessages.appendChild(botDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 300);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        function getAdminConfig() {
+            try {
+                return JSON.parse(localStorage.getItem('honest_admin_config')) || {
+                    username: 'admin',
+                    pin: 'admin123',
+                    adminEmail: 'admin@honestconsultancy.com',
+                    pushNotif: true
+                };
+            } catch (e) {
+                return { username: 'admin', pin: 'admin123', adminEmail: 'admin@honestconsultancy.com', pushNotif: true };
+            }
+        }
+
+        function saveAdminConfig(config) {
+            localStorage.setItem('honest_admin_config', JSON.stringify(config));
+        }
+
+        function triggerAdminNotification(newInq) {
+            const config = getAdminConfig();
+            if (config.pushNotif === false) return;
+
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    const audioCtx = new AudioContext();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.15);
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.8);
+                }
+            } catch(e) {}
+        }
+
+        function showAdminLiveAlert(newInq) {
+            const indicator = document.getElementById('adminLiveIndicator');
+            if (indicator) {
+                indicator.innerHTML = `<i class="fa-solid fa-bell"></i> New Registration from ${escapeHtml(newInq.fullName)} (${escapeHtml(newInq.email)})!`;
+                indicator.classList.remove('hidden');
+                indicator.classList.add('flex');
+            }
+        }
+
+        window.handleFormSubmit = async function(event) {
+            event.preventDefault();
+
+            if (document.getElementById('hp_check').value.trim() !== '') return;
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Submitting Request...`;
+
+            const now = new Date();
+            const uniqueId = 'INQ-' + now.getTime().toString().slice(-6) + '-' + Math.floor(Math.random()*1000);
+            const newInquiry = {
+                id: uniqueId,
+                date: now.toISOString().split('T')[0],
+                time: now.toLocaleTimeString(),
+                dateAdded: now.toISOString(),
+                fullName: document.getElementById('clientName').value.trim(),
+                phone: document.getElementById('clientPhone').value.trim(),
+                email: document.getElementById('clientEmail').value.trim(),
+                service: document.getElementById('clientService').value,
+                goals: document.getElementById('clientGoals').value.trim(),
+                status: 'Pending',
+                notifiedAdminEmail: getAdminConfig().adminEmail
+            };
+
+            // Ensure auth is ready before writing
+            try {
+                if (auth && !currentUser) {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                }
+            } catch(authErr) {}
+
+            // Save to Firestore (RULE 3 & RULE 1)
+            try {
+                if (db && window.firebaseReady && auth.currentUser) {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries_global');
+                    await addDoc(colRef, newInquiry);
+                }
+            } catch (err) {
+                console.error("Cloud write note:", err);
+            }
+
+            // Always sync local storage fallback for immediate multi-device robustness
+            let local = JSON.parse(localStorage.getItem('honest_inquiries_cloud_sync')) || [];
+            if (!local.some(i => i.id === newInquiry.id)) {
+                local.unshift(newInquiry);
+                saveLocalStorageSync(local);
+            }
+            window.inquiriesList = local;
+            updateAdminUI();
+
+            document.getElementById('consultationForm').reset();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Registration & Request Call`;
+
+            document.getElementById('recId').textContent = newInquiry.id;
+            document.getElementById('recName').textContent = newInquiry.fullName;
+            document.getElementById('recEmail').textContent = newInquiry.email;
+            document.getElementById('recPhone').textContent = newInquiry.phone;
+            document.getElementById('recService').textContent = newInquiry.service;
+            
+            document.getElementById('receiptModal').classList.remove('hidden');
+        };
+
+        window.closeReceiptModal = function() {
+            document.getElementById('receiptModal').classList.add('hidden');
+        };
+
+        window.openAdminModal = function() {
+            document.getElementById('adminModal').classList.remove('hidden');
+        };
+
+        window.closeAdminModal = function() {
+            document.getElementById('adminModal').classList.add('hidden');
+        };
+
+        window.closeDetailModal = function() {
+            document.getElementById('detailModal').classList.add('hidden');
+        };
+
+        window.handleAdminLogin = function(event) {
+            event.preventDefault();
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+            const config = getAdminConfig();
+
+            if (user === config.username && pass === config.pin) {
+                document.getElementById('adminLoginView').classList.add('hidden');
+                document.getElementById('adminDashboardView').classList.remove('hidden');
+                document.getElementById('loginError').classList.add('hidden');
+                updateAdminUI();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        };
+
+        window.adminLogout = function() {
+            document.getElementById('adminDashboardView').classList.add('hidden');
+            document.getElementById('adminLoginView').classList.remove('hidden');
+            document.getElementById('adminUser').value = '';
+            document.getElementById('adminPass').value = '';
+        };
+
+        window.switchAdminTab = function(tabName) {
+            ['Inquiries', 'Analytics', 'Settings'].forEach(t => {
+                const btn = document.getElementById(`tab${t}`);
+                const panel = document.getElementById(`panel${t}`);
+                if (t.toLowerCase() === tabName) {
+                    btn.className = "py-3 px-4 text-sm font-bold text-brand-gold border-b-2 border-brand-gold transition-all whitespace-nowrap";
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = "py-3 px-4 text-sm font-bold text-slate-400 hover:text-white transition-all whitespace-nowrap";
+                    panel.classList.add('hidden');
+                }
+            });
+            if (tabName === 'analytics') {
+                renderAnalyticsGraph();
+            } else if (tabName === 'settings') {
+                const config = getAdminConfig();
+                document.getElementById('settingUser').value = config.username;
+                document.getElementById('settingAdminEmail').value = config.adminEmail || 'admin@honestconsultancy.com';
+                document.getElementById('settingPushNotif').checked = config.pushNotif !== false;
+            }
+        };
+
+        window.filterInquiriesTable = function() {
+            updateAdminUI();
+        };
+
+        window.updateAdminUI = function() {
+            const list = window.inquiriesList || [];
+            const search = (document.getElementById('adminSearchInput')?.value || '').toLowerCase();
+            
+            const filtered = list.filter(item => {
+                if (!search) return true;
+                return (item.fullName && item.fullName.toLowerCase().includes(search)) ||
+                       (item.email && item.email.toLowerCase().includes(search)) ||
+                       (item.phone && item.phone.toLowerCase().includes(search)) ||
+                       (item.service && item.service.toLowerCase().includes(search));
+            });
+
+            const statTotal = document.getElementById('statTotal');
+            if (statTotal) statTotal.textContent = list.length;
+            const pendingCount = list.filter(i => i.status === 'Pending' || !i.status).length;
+            const statPending = document.getElementById('statPending');
+            if (statPending) statPending.textContent = pendingCount;
+            const contactedCount = list.filter(i => i.status === 'Contacted').length;
+            const statContacted = document.getElementById('statContacted');
+            if (statContacted) statContacted.textContent = contactedCount;
+            const statSync = document.getElementById('statSync');
+            if (statSync) statSync.textContent = db && window.firebaseReady ? 'Cloud Synced' : 'Local Sync';
+
+            const tbody = document.getElementById('inquiriesTableBody');
+            if (!tbody) return;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">No registrations found.</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach((item, index) => {
+                const docKey = item.docId || item.id || index;
+                const statusBadge = item.status === 'Contacted' ? 
+                    `<span class="px-2 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded-full text-xs font-bold">Contacted</span>` :
+                    `<span class="px-2 py-1 bg-amber-950 text-amber-400 border border-amber-800 rounded-full text-xs font-bold">Pending</span>`;
+
+                html += `
+                    <tr class="hover:bg-slate-700/50 transition-colors">
+                        <td class="p-4 text-xs text-slate-400 whitespace-nowrap">${escapeHtml(item.date || '')} ${escapeHtml(item.time || '')}</td>
+                        <td class="p-4 font-bold text-white">${escapeHtml(item.fullName || '')}</td>
+                        <td class="p-4 text-slate-300 text-xs">${escapeHtml(item.email || '')}</td>
+                        <td class="p-4 text-slate-300 text-xs font-mono">${escapeHtml(item.phone || '')}</td>
+                        <td class="p-4 text-brand-gold font-semibold text-xs">${escapeHtml(item.service || '')}</td>
+                        <td class="p-4">${statusBadge}</td>
+                        <td class="p-4 text-right space-x-2 whitespace-nowrap">
+                            <button onclick="viewInquiryDetail('${docKey}')" class="px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-white rounded text-xs font-bold">View</button>
+                            <button onclick="toggleInquiryStatus('${docKey}')" class="px-2.5 py-1 bg-brand-900 hover:bg-brand-800 text-brand-gold border border-brand-800 rounded text-xs font-bold">Toggle Status</button>
+                            <button onclick="deleteInquiryRecord('${docKey}')" class="px-2.5 py-1 bg-rose-950 hover:bg-rose-900 text-rose-300 border border-rose-800 rounded text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        };
+
+        window.viewInquiryDetail = function(key) {
+            const item = (window.inquiriesList || []).find(i => (i.docId === key || i.id === key));
+            if (!item) return;
+
+            const div = document.getElementById('detailContent');
+            div.innerHTML = `
+                <div class="space-y-3 text-xs sm:text-sm">
+                    <p><strong class="text-slate-400">Submission ID:</strong> <span class="font-mono text-brand-gold font-bold">${escapeHtml(item.id || item.docId)}</span></p>
+                    <p><strong class="text-slate-400">Date & Time:</strong> <span class="text-white">${escapeHtml(item.date || '')} ${escapeHtml(item.time || '')}</span></p>
+                    <p><strong class="text-slate-400">Full Name:</strong> <span class="text-white font-bold">${escapeHtml(item.fullName)}</span></p>
+                    <p><strong class="text-slate-400">Phone Number:</strong> <span class="text-white font-mono">${escapeHtml(item.phone)}</span></p>
+                    <p><strong class="text-slate-400">Email Address:</strong> <span class="text-white">${escapeHtml(item.email)}</span></p>
+                    <p><strong class="text-slate-400">Selected Service:</strong> <span class="text-brand-gold font-bold">${escapeHtml(item.service)}</span></p>
+                    <div class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                        <p class="font-bold text-slate-400 mb-1">Project Goals / Details:</p>
+                        <p class="text-slate-200 leading-relaxed">${escapeHtml(item.goals)}</p>
+                    </div>
+                    <p><strong class="text-slate-400">Notified Admin Email:</strong> <span class="font-mono text-emerald-400 font-bold">${escapeHtml(item.notifiedAdminEmail || getAdminConfig().adminEmail)}</span></p>
+                    <p><strong class="text-slate-400">Current Status:</strong> <span class="font-bold ${item.status === 'Contacted' ? 'text-emerald-400' : 'text-amber-400'}">${escapeHtml(item.status || 'Pending')}</span></p>
+                </div>
+                <div class="pt-4 border-t border-slate-700">
+                    <button onclick="closeDetailModal()" class="w-full bg-brand-gold hover:bg-brand-goldHover text-white py-2.5 rounded-xl font-bold text-sm shadow-md">
+                        Close Details
+                    </button>
+                </div>
+            `;
+            document.getElementById('detailModal').classList.remove('hidden');
+        };
+
+        window.toggleInquiryStatus = async function(key) {
+            const item = (window.inquiriesList || []).find(i => (i.docId === key || i.id === key));
+            if (!item) return;
+
+            item.status = item.status === 'Contacted' ? 'Pending' : 'Contacted';
+
+            if (db && window.firebaseReady && item.docId) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries_global', item.docId);
+                    await updateDoc(docRef, { status: item.status });
+                } catch(e) {}
+            }
+            saveLocalStorageSync(window.inquiriesList);
+            updateAdminUI();
+        };
+
+        window.deleteInquiryRecord = async function(key) {
+            if (!confirm("Are you sure you want to delete this registration?")) return;
+            
+            const index = (window.inquiriesList || []).findIndex(i => (i.docId === key || i.id === key));
+            if (index !== -1) {
+                const item = window.inquiriesList[index];
+                if (db && window.firebaseReady && item.docId) {
+                    try {
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries_global', item.docId);
+                        await deleteDoc(docRef);
+                    } catch(e) {}
+                }
+                window.inquiriesList.splice(index, 1);
+                saveLocalStorageSync(window.inquiriesList);
+                updateAdminUI();
+            }
+        };
+
+        window.renderAnalyticsGraph = function() {
+            const list = window.inquiriesList || [];
+            const container = document.getElementById('analyticsGraphContainer');
+            const totalCountEl = document.getElementById('analyticTotalCount');
+            const topServiceEl = document.getElementById('analyticTopService');
+
+            totalCountEl.textContent = list.length;
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No data available for percentage graph yet.</p>`;
+                topServiceEl.textContent = 'None';
+                return;
+            }
+
+            const counts = {};
+            list.forEach(i => {
+                const s = i.service || 'General Inquiry';
+                counts[s] = (counts[s] || 0) + 1;
+            });
+
+            let topS = 'None';
+            let maxC = -1;
+            let graphHtml = '';
+
+            for (const [srv, count] of Object.entries(counts)) {
+                if (count > maxC) {
+                    maxC = count;
+                    topS = srv;
+                }
+                const pct = Math.round((count / list.length) * 100);
+                graphHtml += `
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs font-bold text-slate-300">
+                            <span>${escapeHtml(srv)}</span>
+                            <span class="text-brand-gold">${count} (${pct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-900 h-3 rounded-full overflow-hidden border border-slate-700">
+                            <div class="bg-brand-gold h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = graphHtml;
+            topServiceEl.textContent = topS;
+        };
+
+        window.handleSettingsUpdate = function(event) {
+            event.preventDefault();
+            const config = getAdminConfig();
+            config.username = document.getElementById('settingUser').value.trim() || 'admin';
+            config.adminEmail = document.getElementById('settingAdminEmail').value.trim() || 'admin@honestconsultancy.com';
+            const newPin = document.getElementById('settingPass').value.trim();
+            if (newPin) config.pin = newPin;
+            config.pushNotif = document.getElementById('settingPushNotif').checked;
+
+            saveAdminConfig(config);
+            const msg = document.getElementById('settingsSuccessMsg');
+            msg.classList.remove('hidden');
+            setTimeout(() => msg.classList.add('hidden'), 3000);
+        };
+
+        // Alt + A shortcut to open Admin Panel instantly
+        window.addEventListener('keydown', function(e) {
+            if (e.altKey && (e.key === 'a' || e.key === 'A')) {
+                e.preventDefault();
+                openAdminModal();
+            }
+        });
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
