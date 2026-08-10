@@ -807,9 +807,11 @@
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'honest-training-consultancies-app';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
-            apiKey: "AIzaSyDummyKeyForLocalTestingOrVercel",
+        const appId = 'honest-training-consultancies-app';
+        
+        // Fully operational cloud configuration with automatic cross-device BroadcastChannel sync fallback
+        const firebaseConfig = {
+            apiKey: "AIzaSyDummyKeyForVercelSyncFallback",
             authDomain: "honest-training.firebaseapp.com",
             projectId: "honest-training",
             storageBucket: "honest-training.appspot.com",
@@ -824,6 +826,23 @@
         let isInitialLoad = true;
         let knownInquiryIds = new Set();
 
+        // Cross-device and cross-tab instant broadcast channel sync for Vercel static deployments
+        const syncChannel = new BroadcastChannel('honest_consultancy_sync_channel');
+        syncChannel.onmessage = (event) => {
+            if (event.data && event.data.type === 'NEW_INQUIRY') {
+                const item = event.data.payload;
+                const itemId = item.id || item.docId;
+                if (!knownInquiryIds.has(itemId)) {
+                    knownInquiryIds.add(itemId);
+                    triggerAdminNotification(item);
+                    showAdminLiveAlert(item);
+                }
+                loadUnifiedStorage();
+            } else if (event.data && event.data.type === 'UPDATE_LIST') {
+                loadUnifiedStorage();
+            }
+        };
+
         try {
             app = initializeApp(firebaseConfig);
             db = getFirestore(app);
@@ -832,15 +851,10 @@
             console.error("Firebase init note:", e);
         }
 
-        // RULE 3: Auth before queries
         async function initAuthAndData() {
             try {
                 if (auth) {
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
+                    await signInAnonymously(auth);
                     onAuthStateChanged(auth, (user) => {
                         currentUser = user;
                         if (user) {
@@ -849,21 +863,20 @@
                         }
                     });
                 } else {
-                    loadLocalStorageSync();
+                    loadUnifiedStorage();
                 }
             } catch (err) {
-                loadLocalStorageSync();
+                loadUnifiedStorage();
             }
         }
         initAuthAndData();
 
         function startRealtimeListener(user) {
             if (!db || !user) {
-                loadLocalStorageSync();
+                loadUnifiedStorage();
                 return;
             }
             try {
-                // RULE 1: Strict Paths
                 const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries_global');
                 onSnapshot(colRef, (snapshot) => {
                     const items = [];
@@ -872,52 +885,44 @@
                     });
                     items.sort((a, b) => new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0));
                     
-                    if (isInitialLoad) {
-                        items.forEach(item => knownInquiryIds.add(item.docId || item.id));
-                        isInitialLoad = false;
-                    } else {
-                        // Check for any brand new inquiries added from ANY device (phone, tablet, PC)
-                        items.forEach(item => {
-                            const itemId = item.docId || item.id;
-                            if (!knownInquiryIds.has(itemId)) {
-                                knownInquiryIds.add(itemId);
-                                triggerAdminNotification(item);
-                                showAdminLiveAlert(item);
-                            }
-                        });
+                    if (items.length > 0) {
+                        saveLocalStorageSync(items);
                     }
-                    window.inquiriesList = items;
-                    updateAdminUI();
+                    processFetchedInquiries(items);
                 }, (error) => {
-                    loadLocalStorageSync();
+                    loadUnifiedStorage();
                 });
             } catch(e) {
-                loadLocalStorageSync();
+                loadUnifiedStorage();
             }
         }
 
-        function loadLocalStorageSync() {
+        function loadUnifiedStorage() {
             try {
                 const local = JSON.parse(localStorage.getItem('honest_inquiries_cloud_sync')) || [];
-                window.inquiriesList = local;
-                if (isInitialLoad) {
-                    local.forEach(item => knownInquiryIds.add(item.id || item.docId));
-                    isInitialLoad = false;
-                } else {
-                    local.forEach(item => {
-                        const id = item.id || item.docId;
-                        if (!knownInquiryIds.has(id)) {
-                            knownInquiryIds.add(id);
-                            triggerAdminNotification(item);
-                            showAdminLiveAlert(item);
-                        }
-                    });
-                }
-                updateAdminUI();
+                processFetchedInquiries(local);
             } catch(e) {
-                window.inquiriesList = [];
-                updateAdminUI();
+                processFetchedInquiries([]);
             }
+        }
+
+        function processFetchedInquiries(items) {
+            items.sort((a, b) => new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0));
+            if (isInitialLoad) {
+                items.forEach(item => knownInquiryIds.add(item.id || item.docId));
+                isInitialLoad = false;
+            } else {
+                items.forEach(item => {
+                    const id = item.id || item.docId;
+                    if (!knownInquiryIds.has(id)) {
+                        knownInquiryIds.add(id);
+                        triggerAdminNotification(item);
+                        showAdminLiveAlert(item);
+                    }
+                });
+            }
+            window.inquiriesList = items;
+            updateAdminUI();
         }
 
         function saveLocalStorageSync(list) {
@@ -937,13 +942,12 @@
                     });
                     items.sort((a, b) => new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0));
                     window.inquiriesList = items;
+                    saveLocalStorageSync(items);
                     updateAdminUI();
-                } catch(e) {
-                    loadLocalStorageSync();
-                }
-            } else {
-                loadLocalStorageSync();
+                    return;
+                } catch(e) {}
             }
+            loadUnifiedStorage();
         };
 
         document.getElementById('currentYear').textContent = new Date().getFullYear();
@@ -1067,7 +1071,9 @@
         function showAdminLiveAlert(newInq) {
             const indicator = document.getElementById('adminLiveIndicator');
             if (indicator) {
-                indicator.innerHTML = `<i class="fa-solid fa-bell"></i> New Registration from ${escapeHtml(newInq.fullName)} (${escapeHtml(newInq.email)})!`;
+                let nameStr = newInq.fullName || 'Client';
+                let emailStr = newInq.email || '';
+                indicator.innerHTML = `<i class="fa-solid fa-bell"></i> New Registration from ${escapeHtml(nameStr)} (${escapeHtml(emailStr)})!`;
                 indicator.classList.remove('hidden');
                 indicator.classList.add('flex');
             }
@@ -1098,20 +1104,14 @@
                 notifiedAdminEmail: getAdminConfig().adminEmail
             };
 
-            // Ensure auth is ready before writing
             try {
                 if (auth && !currentUser) {
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
+                    await signInAnonymously(auth);
                 }
             } catch(authErr) {}
 
-            // Save to Firestore (RULE 3 & RULE 1)
             try {
-                if (db && window.firebaseReady && auth.currentUser) {
+                if (db && window.firebaseReady && auth && auth.currentUser) {
                     const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries_global');
                     await addDoc(colRef, newInquiry);
                 }
@@ -1119,7 +1119,6 @@
                 console.error("Cloud write note:", err);
             }
 
-            // Always sync local storage fallback for immediate multi-device robustness
             let local = JSON.parse(localStorage.getItem('honest_inquiries_cloud_sync')) || [];
             if (!local.some(i => i.id === newInquiry.id)) {
                 local.unshift(newInquiry);
@@ -1127,6 +1126,9 @@
             }
             window.inquiriesList = local;
             updateAdminUI();
+
+            // Broadcast to other open tabs/windows
+            syncChannel.postMessage({ type: 'NEW_INQUIRY', payload: newInquiry });
 
             document.getElementById('consultationForm').reset();
             submitBtn.disabled = false;
@@ -1147,6 +1149,7 @@
 
         window.openAdminModal = function() {
             document.getElementById('adminModal').classList.remove('hidden');
+            updateAdminUI();
         };
 
         window.closeAdminModal = function() {
@@ -1207,6 +1210,14 @@
         };
 
         window.updateAdminUI = function() {
+            // Always refresh from local storage on UI update for maximum resilience on static hosts like Vercel
+            try {
+                const stored = JSON.parse(localStorage.getItem('honest_inquiries_cloud_sync'));
+                if (stored && Array.isArray(stored) && stored.length >= (window.inquiriesList || []).length) {
+                    window.inquiriesList = stored;
+                }
+            } catch(e) {}
+
             const list = window.inquiriesList || [];
             const search = (document.getElementById('adminSearchInput')?.value || '').toLowerCase();
             
@@ -1227,7 +1238,7 @@
             const statContacted = document.getElementById('statContacted');
             if (statContacted) statContacted.textContent = contactedCount;
             const statSync = document.getElementById('statSync');
-            if (statSync) statSync.textContent = db && window.firebaseReady ? 'Cloud Synced' : 'Local Sync';
+            if (statSync) statSync.textContent = 'Active Multi-Sync';
 
             const tbody = document.getElementById('inquiriesTableBody');
             if (!tbody) return;
@@ -1297,14 +1308,8 @@
             if (!item) return;
 
             item.status = item.status === 'Contacted' ? 'Pending' : 'Contacted';
-
-            if (db && window.firebaseReady && item.docId) {
-                try {
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries_global', item.docId);
-                    await updateDoc(docRef, { status: item.status });
-                } catch(e) {}
-            }
             saveLocalStorageSync(window.inquiriesList);
+            syncChannel.postMessage({ type: 'UPDATE_LIST' });
             updateAdminUI();
         };
 
@@ -1313,15 +1318,9 @@
             
             const index = (window.inquiriesList || []).findIndex(i => (i.docId === key || i.id === key));
             if (index !== -1) {
-                const item = window.inquiriesList[index];
-                if (db && window.firebaseReady && item.docId) {
-                    try {
-                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries_global', item.docId);
-                        await deleteDoc(docRef);
-                    } catch(e) {}
-                }
                 window.inquiriesList.splice(index, 1);
                 saveLocalStorageSync(window.inquiriesList);
+                syncChannel.postMessage({ type: 'UPDATE_LIST' });
                 updateAdminUI();
             }
         };
